@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zahid shaikh | Full Stack Developer Intern</title>
+  <link rel="stylesheet" type="text/css" href="ngoweb.css">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,Arial,sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:#f6f8fc;color:#0b2540}
+
+    :root{
+      --nav:#0b2b52;
+      --blue:#2f6bff;
+      --card:#ffffff;
+      --border:#e5eef9;
+      --muted:rgba(11,37,64,.78);
+      --shadow:0 14px 40px rgba(10,30,60,.10);
+      --radius:16px;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      position:sticky;top:0;z-index:999;
+      background:var(--nav);
+      color:#fff;
+      box-shadow:0 12px 28px rgba(0,0,0,.14);
+    }
+    .nav-inner{
+      max-width:1150px;margin:auto;
+      padding:14px 16px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .brand{
+      font-weight:1000;letter-spacing:.2px;font-size:18px;
+      display:flex;align-items:center;gap:10px;
+      white-space:nowrap;
+    }
+    .brand .dot{
+      width:10px;height:10px;border-radius:999px;background:#7ee0ff;
+      display:inline-block;
+    }
+    .menu-btn{
+      display:none;
+      border:none;background:transparent;color:#fff;
+      font-size:22px;cursor:pointer;
+      padding:8px 10px;border-radius:12px;
+    }
+    .menu-btn:hover{background:rgba(255,255,255,.12)}
+
+    .nav-links{
+      list-style:none;display:flex;gap:18px;align-items:center;
+    }
+    .nav-links a{
+      color:#fff;text-decoration:none;
+      font-weight:800;font-size:13px;
+      padding:10px 12px;border-radius:999px;
+      opacity:.92;transition:.2s;
+    }
+    .nav-links a:hover{opacity:1;background:rgba(255,255,255,.12)}
+    .nav-links a.active{background:rgba(126,224,255,.18);opacity:1}
+
+    /* LAYOUT */
+    .wrap{max-width:1150px;margin:auto;padding:22px 16px}
+    section{padding:54px 0}
+    .title{
+      font-size:28px;font-weight:1000;letter-spacing:.2px;
+      margin-bottom:10px;
+    }
+    .sub{
+      color:var(--muted);
+      line-height:1.7;
+      max-width:820px;
+    }
+
+    /* HERO */
+    .hero{
+      padding:38px 0 22px;
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:26px;align-items:center;
+    }
+    .hero h1{
+      font-size:44px;line-height:1.12;font-weight:1000;
+      letter-spacing:-.6px;
+      margin-bottom:10px;
+    }
+    .hero h1 span{color:var(--blue)}
+    .hero h3{
+      font-size:18px;font-weight:900;opacity:.9;
+      margin-bottom:12px;
+    }
+    .hero p{color:var(--muted);line-height:1.75}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .btn{
+      border:none;border-radius:999px;
+      padding:12px 16px;font-weight:1000;cursor:pointer;
+      transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+      white-space:nowrap;
+    }
+    .btn.primary{background:var(--blue);color:#fff}
+    .btn.ghost{background:#fff;color:var(--nav);border:1px solid var(--border)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:scale(.98)}
+
+    .hero-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .hero-img{
+      aspect-ratio: 1/1;
+      background:linear-gradient(135deg,#e7f0ff,#ffffff);
+      display:flex;align-items:center;justify-content:center;
+      position:relative;
+    }
+    .hero-img img{
+      width:100%;height:100%;object-fit:cover;display:block;
+    }
+    .hero-mini{
+      padding:14px 14px 16px;
+      display:grid;gap:8px;
+    }
+    .mini-row{
+      display:flex;gap:10px;flex-wrap:wrap;
+      color:var(--muted);font-weight:800;font-size:12px;
+    }
+    .pill{
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--border);
+      background:#f7faff;
+      color:#0b2b52;
+    }
+
+    /* CARDS */
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+
+    /* SKILLS */
+    .skills-grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+    }
+    .skill{
+      background:#fff;border:1px solid var(--border);
+      border-radius:14px;padding:14px 14px;
+      font-weight:1000;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+    }
+    .skill span{opacity:.9}
+    .skill b{
+      font-size:12px;color:var(--blue);
+      background:#eef4ff;border:1px solid #dbe7ff;
+      padding:6px 10px;border-radius:999px;
+      white-space:nowrap;
+    }
+
+    /* INTERNSHIP */
+    .intern-head{
+      display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+    .intern-head h4{font-size:16px;font-weight:1000}
+    .intern-meta{color:var(--muted);font-weight:800;font-size:13px}
+    ul.points{margin-top:10px;padding-left:18px;line-height:1.8;color:var(--muted)}
+    ul.points li{margin-bottom:4px}
+
+    /* PROJECTS */
+    .projects-grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:12px;
+    }
+    .proj h4{font-size:16px;font-weight:1000;margin-bottom:8px}
+    .proj p{color:var(--muted);line-height:1.7;font-size:13px}
+    .proj .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .tag{
+      font-size:12px;font-weight:1000;
+      border:1px solid #dbe7ff;background:#eef4ff;color:#0b2b52;
+      padding:6px 10px;border-radius:999px;
+    }
+
+    /* CONTACT */
+    .contact-grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      align-items:start;
+    }
+    .field{
+      display:flex;flex-direction:column;gap:8px;margin-bottom:12px;
+    }
+    label{font-weight:900;font-size:12px;opacity:.9}
+    input,textarea{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px 12px;
+      outline:none;
+      background:#fff;
+      font-size:14px;
+    }
+    textarea{min-height:120px;resize:vertical}
+    input:focus,textarea:focus{box-shadow:0 0 0 3px rgba(47,107,255,.18)}
+    .note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:8px}
+
+    /* FOOTER */
+    footer{
+      padding:20px 0;
+      color:rgba(255,255,255,.9);
+      background:var(--nav);
+      text-align:center;
+      font-weight:800;
+      margin-top:30px;
+    }
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(14px);transition:.5s}
+    .reveal.show{opacity:1;transform:translateY(0)}
+
+    /* RESPONSIVE */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:720px){
+      .menu-btn{display:block}
+      .nav-links{
+        position:absolute;
+        right:16px;top:60px;
+        background:var(--nav);
+        border:1px solid rgba(255,255,255,.16);
+        border-radius:16px;
+        padding:12px;
+        display:none;
+        flex-direction:column;
+        width:240px;
+      }
+      .nav-links.show{display:flex}
+      .hero h1{font-size:36px}
+      .projects-grid{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand"><span class="dot"></span> Zahid Shaikh</div>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-a active">Home</a></li>
+        <li><a href="#about" class="nav-a">About</a></li>
+        <li><a href="#skills" class="nav-a">Skills</a></li>
+        <li><a href="#internship" class="nav-a">Internship</a></li>
+        <li><a href="#projects" class="nav-a">Projects</a></li>
+        <li><a href="#contact" class="nav-a">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HOME -->
+    <section id="home" class="reveal show">
+      <div class="hero">
+        <div>
+          <h1>Hi, I'm <span>Zahid Shaikh Adib</span></h1>
+          <h3>Full Stack Web Developer (Intern)</h3>
+          <p>
+            Currently working as a Full Stack Web Development Intern at <b>A2Z IT Hub</b>,
+            gaining real-world industry experience and building practical web projects.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">Contact Me</a>
+            <a class="btn ghost" href="#projects">View Projects</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-img">
+            <!-- Replace image path with your own -->
+            <img src="zahid it photo.jpeg" alt="Profile Photo">
+          </div>
+          <div class="hero-mini">
+            <div class="mini-row">
+              <span class="pill">Email: zs3193246@gmail.com</span>
+              <span class="pill">Phone: +91 9922756162</span>
+            </div>
+            <div class="mini-row">
+              <span class="pill">Location: ahmednager, Maharashtra, India</span>
+              <span class="pill">Open to Work</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <h2 class="title">About Me</h2>
+      <p class="sub">
+        I am a motivated Full Stack Web Developer currently doing an internship.
+        I work with frontend technologies such as HTML, CSS, Bootstrap, JavaScript, and backend technologies like Python, Django, SQL.
+        I am passionate about learning new technologies, building scalable web applications and improving problem-solving skills.
+      </p>
+
+      <div style="margin-top:18px" class="card">
+        <div style="display:grid;gap:10px">
+          <div><b>What I do:</b> Responsive UI • Web Apps • Clean Code</div>
+          <div><b>Currently learning:</b> Django • APIs • Database</div>
+          <div><b>Goal:</b> Become a strong professional developer</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <h2 class="title">Skills</h2>
+      <p class="sub">My current tech stack and tools.</p>
+
+      <div class="skills-grid">
+        <div class="skill"><span>HTML</span></div>
+        <div class="skill"><span>CSS</span></div>
+        <div class="skill"><span>Bootstrap</span></div>
+        <div class="skill"><span>JavaScript</span></div>
+        <div class="skill"><span>Python</span></div>
+        <div class="skill"><span>SQL</span></div>
+        <div class="skill"><span>Git & GitHub</span></div>
+      </div>
+    </section>
+
+    <!-- INTERNSHIP -->
+    <section id="internship" class="reveal">
+      <h2 class="title">Internship Experience</h2>
+      <p class="sub">My current role and responsibilities.</p>
+
+      <div style="margin-top:18px" class="card">
+        <div class="intern-head">
+          <div>
+            <h4>Full Stack Web Development Intern</h4>
+            <div class="intern-meta">A2Z IT Hub, Ahilyanagar</div>
+          </div>
+          <div class="intern-meta">Start Date: 01 January 2026 – Present</div>
+        </div>
+
+        <ul class="points">
+          <li>Developing responsive UI using HTML, CSS, Bootstrap and JavaScript</li>
+          <li>Building backend modules using Python </li>
+          <li>Working with SQL database and performing CRUD operations</li>
+          <li>Developing real-time projects and improving performance</li>
+          <li>Using Git & GitHub for version control and project management</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <h2 class="title">Projects</h2>
+      <p class="sub">Some work I have built during learning and internship.</p>
+
+      <div class="projects-grid">
+        <div class="card proj">
+          <h4>NextGen IVF Center</h4>
+          <p>
+A comprehensive IVF center website with patient portal, admin dashboard, and appointment management system          </p>
+          <div class="tags">
+           </div>
+        </div>
+
+        <div class="card proj">
+          <h4>Car Decoder</h4>
+          <p>
+             A simple web tool that decodes car details using a vehicle number / VIN input.
+    It shows basic information like brand, model, year and variant in a clean UI.
+          </p>
+          <div class="tags">
+            </div>
+        </div>
+
+        <div class="card proj">
+          <h4>Resume Builder</h4>
+          <p>
+    A modern online resume builder that allows users to create professional
+    resumes using multiple templates. Users can edit content directly inside
+    the template, customize sections, add skills, upload profile photos,
+    and download the resume as a PDF.          </p>
+          <div class="tags">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <h2 class="title">Contact Me</h2>
+      <p class="sub">Send a message. I will reply soon.</p>
+
+      <div class="contact-grid">
+        <div class="card">
+          <div class="field">
+            <label>Your Name</label>
+            <input id="cName" type="text" placeholder="Enter your name" />
+          </div>
+
+          <div class="field">
+            <label>Email</label>
+            <input id="cEmail" type="email" placeholder="example@gmail.com" />
+          </div>
+
+          <div class="field">
+            <label>Message</label>
+            <textarea id="cMsg" placeholder="Write your message..."></textarea>
+          </div>
+
+          <button class="btn primary" id="sendBtn">Send Message</button>
+          <div class="note" id="note"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:grid;gap:10px">
+            <div><b>Email:</b> zs3193246@gmail.com</div>
+            <div><b>Phone:</b> +91 99227 56162</div>
+            <div><b>Location:</b> Ahmednager, Maharashtra, India</div>
+            <div><b>GitHub:</b>  https://github.com/zs3193246-debug</div>
+            <div><b>LinkedIn:</b> https://www.linkedin.com/in/shaikh-zahid-9992553a7</div>
+          </div>
+
+          <div style="margin-top:14px;color:var(--muted);line-height:1.7;font-size:13px">
+            Tip: Aap apne social links ko yaha update kar do.  
+            Contact form “mailto” se open hoga (simple hosting ke liye best).
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>© 2026 Zahid shaikh | Full Stack Developer Intern</footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", ()=> navLinks.classList.toggle("show"));
+    navLinks.querySelectorAll("a").forEach(a=>{
+      a.addEventListener("click", ()=> navLinks.classList.remove("show"));
+    });
+
+    // Active link on scroll
+    const sections = [...document.querySelectorAll("main section[id]")];
+    const navAs = [...document.querySelectorAll(".nav-a")];
+
+    function setActive(){
+      let cur = sections[0].id;
+      const y = window.scrollY + 120;
+      for(const s of sections){
+        if(y >= s.offsetTop) cur = s.id;
+      }
+      navAs.forEach(a=>{
+        a.classList.toggle("active", a.getAttribute("href")==="#"+cur);
+      });
+    }
+    window.addEventListener("scroll", setActive);
+    setActive();
+
+    // Reveal animation
+    const reveals = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add("show");
+      });
+    },{threshold:.12});
+    reveals.forEach(el=> io.observe(el));
+
+    // Contact (mailto)
+    const sendBtn = document.getElementById("sendBtn");
+    const note = document.getElementById("note");
+    sendBtn.addEventListener("click", ()=>{
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const msg = document.getElementById("cMsg").value.trim();
+
+      if(!name || !email || !msg){
+        note.textContent = "Please fill all fields.";
+        note.style.color = "#b45309";
+        return;
+      }
+      const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if(!okEmail){
+        note.textContent = "Please enter a valid email (example@gmail.com).";
+        note.style.color = "#b45309";
+        return;
+      }
+
+      note.textContent = "Opening email app...";
+      note.style.color = "#0b2540";
+
+      const subject = encodeURIComponent("Portfolio Contact - " + name);
+      const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + msg);
+
+      // Change this email to your real email
+      window.location.href = "mailto:yourmail@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>
